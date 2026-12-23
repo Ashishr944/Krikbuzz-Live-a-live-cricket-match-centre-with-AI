@@ -36,7 +36,7 @@ The images and recording below are copied into this repository, so they remain a
 
 ### Screen recording
 
-[![Watch the demo video]((https://drive.google.com/file/d/1NlJTlW21bUk_fpNy8rsRe0wX1Pum_LuV/view?usp=drive_link))](https://google.com)
+[Open or download the Krikbuzz Live walkthrough recording (MOV)](docs/media/krikbuzz-live-demo.mov)
 
 
 The recording demonstrates the live match experience in a browser. The images are static captures from the same local demo session.
