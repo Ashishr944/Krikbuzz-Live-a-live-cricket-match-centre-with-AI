@@ -1,0 +1,11 @@
+node_modules/
+**/node_modules/
+frontend/dist/
+backend/data/*.json
+backend/data/*.tmp
+.env
+.env.*
+!.env.example
+coverage/
+.DS_Store
+npm-debug.log*
