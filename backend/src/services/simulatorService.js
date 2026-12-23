@@ -211,9 +211,14 @@ async function runTick() {
 }
 async function startLeader() {
   await ensureMatch();
-  if (!env.redisUrl) {
+  const startLocalTimer = () => {
+    if (timer) return;
+    console.warn('[simulator] running without Redis leader coordination');
     timer = setInterval(runTick, env.simulatorIntervalMs);
     setTimeout(runTick, 100);
+  };
+  if (!env.redisUrl) {
+    startLocalTimer();
     return;
   }
   redis = new Redis(env.redisUrl, { maxRetriesPerRequest: 2 });
@@ -238,10 +243,9 @@ async function startLeader() {
       }
     } catch (e) {
       console.error('[simulator] leader lease unavailable:', e.message);
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
+      // Redis is an optional scale-out feature. Keep the demo live on a
+      // single instance when Redis is misconfigured or temporarily offline.
+      startLocalTimer();
     }
   };
   await attempt();
