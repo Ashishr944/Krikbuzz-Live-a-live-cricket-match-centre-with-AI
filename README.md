@@ -19,6 +19,7 @@
 - PWA manifest and responsive layouts
 
 ## Product screenshots and walkthrough
+Live : https://krikbuzz-live-a-live-cricket-match-pi.vercel.app
 
 The images and recording below are copied into this repository, so they remain available when the README is viewed from GitHub or another computer.
 
